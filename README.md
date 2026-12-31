@@ -1,50 +1,80 @@
 # Career Practice Studio
 
-[English](README.md) · [עברית — מדריך התקנה ושימוש](README.he.md)
+**[עברית — התחלה מהירה](README.he.md)** · English
 
-Build your own private, personalized career-practice and interview-preparation website from your professional background, projects, career goals, or simply a list of topics.
+Create your own private website for career practice, learning, and interview preparation. Bring a résumé, a project, a list of topics, or just a goal — the AI builds a learning space around you.
 
-**One agent, eight specialist skills, your existing AI account.** No separate LLM API key or central server required.
+**Use the AI account you already have. No separate API key, server, or installation is required to try it.**
 
-> Development preview. The source, skill package, local starter and automated tests are available. Native site creation, persistent writeback, conversation launching and scheduling depend on your assistant's actual capabilities and must be verified in your environment.
+## Start here — choose just one method
 
-## התחלה מהירה בעברית
+### 1. Paste into an AI chat (recommended)
 
-1. פתחו שיחה חדשה ב־ChatGPT, Claude, Gemini או בסוכן הקוד שלכם.
-2. הדביקו את ההודעה הבאה:
+Open a new conversation in [ChatGPT](https://chatgpt.com/), [Claude](https://claude.ai/), [Gemini](https://gemini.google.com/), or your preferred assistant. Click the copy icon on this message and paste it into the chat:
 
-> השתמש ב־Career Practice Studio מהמאגר https://github.com/tamarLevanoni/career-practice-studio ובנה לי אתר תרגול אישי ופרטי. קרא את הגרסה העדכנית שעברה בדיקות, שאל אותי על הרקע והיעדים שלי, ואפשר לי לבחור נושאים, עיצוב, צבעים, שפת האתר, שפת הלמידה, זמני התרגול והמודל הזמין בחשבון שלי. השתמש בכלים ובתתי־הסוכנים שבאמת זמינים לך, בלי לדרוש מפתח API בתשלום.
+```text
+Build my private personal practice website using Career Practice Studio:
+https://github.com/tamarLevanoni/career-practice-studio
 
-3. אם העוזר לא יכול לקרוא את GitHub, הורידו את [קובץ הסקיל](https://github.com/tamarLevanoni/career-practice-studio/raw/main/downloads/career-practice-studio.zip) וצרפו או התקינו אותו בהתאם לפלטפורמה.
-
-**[להוראות מלאות בעברית לכל הפלטפורמות](README.he.md)**
-
-## Get started
-
-**Already using an AI assistant?** Copy this message into a new conversation. No installation required if the assistant can read the public repository.
-
-> Use Career Practice Studio at https://github.com/tamarLevanoni/career-practice-studio. Run the primary Career Practice Agent using the latest tested GitHub revision to build my own private practice website. Ask me about my optional professional background, goals, topics, design, colors, site language, learning language, schedule and preferred AI model. Use the tools and specialist subagents you actually have, verify the result, and do not require a paid API key.
-
-If it cannot read the repository, attach the source archive or portable skill ZIP. See the full [universal prompt](prompts/bootstrap.md).
-
-### Install in your preferred AI environment
-
-| Environment | Start |
-| --- | --- |
-| ChatGPT | Repository link / GitHub connector and the prompt above; eligible Skills users can import the portable ZIP. |
-| Claude / Cowork | Upload the portable skill ZIP if Skills is available, or use the GitHub link or provided files. |
-| Codex, Claude Code, Gemini CLI, Cursor, GitHub Copilot | Install the full skill suite with GitHub CLI, then explicitly invoke Career Practice Studio in a separate private workspace. |
-| Gemini web and other assistants | Use the universal prompt and provide repository access or files; check actual capabilities. |
-
-**[Read the complete platform-specific installation guide](docs/install.md)**, including account-based login, native skill installation, additional coding agents, manual alternatives, and updates. Download the [combined skill ZIP](https://github.com/tamarLevanoni/career-practice-studio/raw/main/downloads/career-practice-studio.zip) for native skill upload.
-
-Example for a GitHub CLI version that supports the preview `gh skill` command:
-
-```sh
-gh skill install tamarLevanoni/career-practice-studio --all --agent codex --scope user
+Read the latest tested revision and run skills/career-practice-studio/SKILL.md
+and agents/career-practice-agent.md. Ask me about my goals, optional background or projects, topics,
+design, colors, site language, learning language, schedule and available model.
+Use your actual tools and skills, without a paid API key. Verify the result.
+If you cannot read the repository, tell me which files to attach.
 ```
 
-Replace `codex` with `claude-code`, `gemini-cli`, `cursor`, `github-copilot` or another supported identifier. Start a new agent session and give it the prompt above. Installing a skill is not the same as creating a site.
+Answer the agent's questions. It will guide you through the rest. If your chat offers a GitHub connection, you can also give it access to this public repository and send the same message.
+
+### 2. Already using a coding assistant?
+
+In Codex, Claude Code, Cursor, Gemini CLI, GitHub Copilot, or another coding agent, open a new private project folder and paste this request into the agent. No terminal installation is needed for this route.
+
+```text
+Use Career Practice Studio from
+https://github.com/tamarLevanoni/career-practice-studio
+to build a new independent private practice website in this folder.
+
+Read the latest tested project revision and run its launcher and primary agent.
+Ask me the onboarding questions and use your available specialist skills,
+subagents and existing account. Build and test the site without a paid API key.
+```
+
+### 3. Attach the ready-made package if the AI cannot read GitHub
+
+1. [Download career-practice-studio.zip](https://github.com/tamarLevanoni/career-practice-studio/raw/main/downloads/career-practice-studio.zip).
+2. Attach it to a new chat. If your assistant cannot read ZIP files, extract it and attach the files it requests.
+3. Copy and send:
+
+```text
+Use the attached Career Practice Studio package to build my own private,
+personalized practice website. Run its launcher and primary agent; use the newest
+tested GitHub revision if accessible, or the bundled snapshot otherwise.
+Ask me the onboarding questions and use my existing AI account.
+Do not require a paid API key. Check that the result actually works.
+```
+
+### 4. Want to keep it as an installed skill? (optional)
+
+If your ChatGPT or Claude account has a Skills menu:
+
+1. [Download the skill ZIP](https://github.com/tamarLevanoni/career-practice-studio/raw/main/downloads/career-practice-studio.zip).
+2. In ChatGPT, open Plugins → Skills; in Claude, open Customize → Skills. Add the ZIP using the upload option if available.
+3. Start a new chat and paste:
+
+```text
+Use my installed career-practice-studio skill to build my own new private
+practice website. Start with onboarding and my design and language preferences.
+Use the latest tested source for this new site, my existing account and
+available tools. Do not require a paid API key.
+```
+
+If you do not see Skills, use method 1 or 3 instead. You do not need to install anything else.
+
+> The assistant's site-building and scheduling capabilities depend on its account. It should check what actually works and offer a local/manual alternative when necessary.
+
+## What happens next?
+
+The agent asks what you want to learn, then lets you choose the design, colors, website language, learning language, practice days, time and available AI model. It builds and tests a new private site for you.
 
 ## Example: a real personal practice website
 
@@ -57,6 +87,87 @@ These are screenshots of the original Hebrew Full Stack practice site that inspi
 | [![Illustrated concept cards](docs/screenshots/glossary.jpg)](docs/screenshots/glossary.jpg) | [![Evidence-based strengths and areas for improvement](docs/screenshots/progress.jpg)](docs/screenshots/progress.jpg) |
 
 Click an image to see it at full size.
+
+## What your website includes
+
+- Four independent optional daily practice slots (5–10, 10–15, 20–25, 45–60 minutes by default) on selected practice days. No backlog, penalties or rest-day notifications.
+- Adaptive task selection based on your approved priorities, real projects, and observed evidence.
+- 10–15 daily games (interactive, no per-click LLM calls), plus a canonical glossary with optional distinct mnemonic art.
+- Coaching with no spoilers, focused hints, and completion based on actual criteria. Text, code, voice, files or images where the host supports them.
+- Compact evidence-grounded progress: independent work, hints, explanations, recognition and reported skills distinguished; no numerical overall grade.
+- Six design themes, custom colors, separate website and learning languages, RTL/LTR support through a generated language pack, mobile-friendly UI, import/export.
+- The owner keeps their own data and pinned source. Existing sites never automatically change rules or upgrade.
+
+**Your site belongs to you.** Use the existing subscription and its available tools and allowance. New sites use the latest tested builder when available; sites that already exist never update automatically.
+
+## Need help?
+
+| Problem | What to do |
+| --- | --- |
+| The assistant cannot open the GitHub link. | Use [method 3: attach the package](#3-attach-the-ready-made-package-if-the-ai-cannot-read-github). |
+| No Skills menu. | Use method 1. Skills installation is optional. |
+| The assistant asks for an API key. | Tell it to use your existing account and available tools, or offer a manual/local alternative. |
+| No website appears after installing the skill. | Open a new chat and send the request from method 4. |
+| Your account cannot create or schedule a private site. | Ask for a working local site or on-demand task creation and import/export. |
+
+## Advanced installation (optional)
+
+Only use these if the simple methods do not meet your needs.
+
+<details>
+<summary><strong>Install the complete skill suite using GitHub CLI</strong></summary>
+
+Install or update [GitHub CLI](https://cli.github.com/) and check whether the preview `gh skill` command is available:
+
+```sh
+gh skill install --help
+```
+
+Copy only the command for your own agent.
+
+**Codex**
+
+```sh
+gh skill install tamarLevanoni/career-practice-studio --all --agent codex --scope user
+```
+
+**Claude Code**
+
+```sh
+gh skill install tamarLevanoni/career-practice-studio --all --agent claude-code --scope user
+```
+
+**Gemini CLI**
+
+```sh
+gh skill install tamarLevanoni/career-practice-studio --all --agent gemini-cli --scope user
+```
+
+**Cursor**
+
+```sh
+gh skill install tamarLevanoni/career-practice-studio --all --agent cursor --scope user
+```
+
+**VS Code / GitHub Copilot**
+
+```sh
+gh skill install tamarLevanoni/career-practice-studio --all --agent github-copilot --scope user
+```
+
+After installation, start a new session in a separate private workspace and send the request from method 4. Check the [other supported agent identifiers](https://cli.github.com/manual/gh_skill_install) if necessary.
+
+</details>
+
+<details>
+<summary><strong>Manual install, account setup, or missing capabilities</strong></summary>
+
+Read the [complete platform-specific installation guide](docs/install.md) for native skill installation, GitHub connections, manual folder installation, account-based login, model selection, and troubleshooting. The [full universal bootstrap prompt](prompts/bootstrap.md) is also available if the short prompts need more detail.
+
+</details>
+
+<details>
+<summary><strong>Agent architecture, versioning and developer notes</strong></summary>
 
 ## How the agent works
 
@@ -73,30 +184,6 @@ The [primary agent](agents/career-practice-agent.md) orchestrates real host tool
 - [Validation](skills/career-practice-validation/SKILL.md) — independently checks source, behaviors, privacy and actual results.
 
 The user chooses the platform and model within the host's available options. The agent can choose equivalent native tools when a platform's implementation differs. It does not invent tools, subagents, capabilities, links or unsupported automations.
-
-## What your website includes
-
-- Four independent optional daily practice slots (5–10, 10–15, 20–25, 45–60 minutes by default) on selected practice days. No backlog, penalties or rest-day notifications.
-- Adaptive task selection based on your approved priorities, real projects, and observed evidence.
-- 10–15 daily games (interactive, no per-click LLM calls), plus a canonical glossary with optional distinct mnemonic art.
-- Coaching with no spoilers, focused hints, and completion based on actual criteria. Text, code, voice, files or images where the host supports them.
-- Compact evidence-grounded progress: independent work, hints, explanations, recognition and reported skills distinguished; no numerical overall grade.
-- Six design themes, custom colors, separate website and learning languages, RTL/LTR support through a generated language pack, mobile-friendly UI, import/export.
-- The owner keeps their own data and pinned source. Existing sites never automatically change rules or upgrade.
-
-## No API key and no extra project subscription
-
-The public GitHub repository distributes code and instructions only. Your own authorized assistant provides intelligence using its existing login, model and allowance. Nothing in the public source calls an LLM service, proxies a subscription, stores résumés, tracks your work or runs a central learning bot.
-
-Choose the highest feasible mode without additional billing:
-
-| Mode | Verified prerequisites | What it offers |
-| --- | --- | --- |
-| Full | Private durable storage, authenticated read/write and working unattended scheduler | Daily generation and automatic feedback persistence |
-| Connected/manual | Private site or artifact and interactive assistant, but no verified unattended writer | Generate on demand, save via real tools or validated JSON |
-| Local | Browser and an assistant capable of building files | Standalone site, local browser storage, manual prompts and import/export |
-
-Not every subscription includes Sites, Artifacts, durable storage, or schedules. Use only features available within your existing account and free allowances. No additional provider billing is silently enabled. Local mode is device/browser-specific and does not automagically run AI in the background. No API key is required by this project.
 
 ## Version updates
 
@@ -129,3 +216,5 @@ Open the local URL printed by the preview command. The template is a local-first
 - [Release notes](RELEASE-NOTES.md).
 
 This is a small public distribution project. Native provider features are not guaranteed across accounts or platforms: use the actual environment, check documentation when uncertain, and verify before claiming a site or automation works.
+
+</details>

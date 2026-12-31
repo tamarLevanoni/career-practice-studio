@@ -1,5 +1,7 @@
 # Installation and first use
 
+**Just getting started?** Follow one of the four simple, copy-and-paste methods in the [English README](../README.md) or [Hebrew README](../README.he.md). The rest of this guide covers optional, more technical setup and troubleshooting.
+
 Career Practice Studio is a reusable **builder**, not a central hosted learning site. It gives your existing AI assistant one primary builder agent and a suite of independent specialist skills for onboarding, building, planning, coaching, progress, games, glossary, and validation. Together they create an independent, personalized career-practice site.
 
 The GitHub repository is the primary distribution point. You do not need to deploy, connect to, or maintain an MCP server to install or use the builder. The optional read-only MCP implementation is an alternative way to retrieve public release material; it is not required for any installation path below.
