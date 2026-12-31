@@ -6,6 +6,28 @@ Create your own private website for career practice, learning, and interview pre
 
 **Use the AI account you already have. No separate API key, server, or installation is required to try it.**
 
+## What your website includes
+
+- Daily practice tasks of different lengths (5–60 minutes), adapted to what you want to learn and how much time you have. No penalties or missed-task backlog.
+- Up-to-date interview preparation: when web search is available, exercises also draw on recent relevant job postings, current hiring requirements, and documented interview questions and experiences, with sources and dates.
+- Guided AI practice: get feedback and hints without seeing the solution too early.
+- Short games, quizzes, and review exercises.
+- A personal glossary with short explanations and optional illustrations.
+- An overview of your strengths, areas to improve, and learning history.
+- Your choice of design, colors, website language, learning language, practice days, topics, and available AI model.
+
+## Example: a real personal practice website
+
+These are screenshots of the original Hebrew Full Stack practice site that inspired Career Practice Studio, shared with its owner's permission. They show one person's selected design and subject areas, not a fixed template. Your site can use different languages, colors, topics and goals. Exact features and visual results depend on your assistant's capabilities.
+
+| Daily practice | Short practice games |
+| --- | --- |
+| [![Four optional daily practice tasks](docs/screenshots/daily.jpg)](docs/screenshots/daily.jpg) | [![Interactive games and practice focus](docs/screenshots/games.jpg)](docs/screenshots/games.jpg) |
+| **Illustrated personal glossary** | **Professional progress and focus areas** |
+| [![Illustrated concept cards](docs/screenshots/glossary.jpg)](docs/screenshots/glossary.jpg) | [![Evidence-based strengths and areas for improvement](docs/screenshots/progress.jpg)](docs/screenshots/progress.jpg) |
+
+Click an image to see it at full size.
+
 ## Start here — choose just one method
 
 ### 1. Paste into an AI chat (recommended)
@@ -71,27 +93,6 @@ available tools. Do not require a paid API key.
 If you do not see Skills, use method 1 or 3 instead. You do not need to install anything else.
 
 > The assistant's site-building and scheduling capabilities depend on its account. It should check what actually works and offer a local/manual alternative when necessary.
-
-## Example: a real personal practice website
-
-These are screenshots of the original Hebrew Full Stack practice site that inspired Career Practice Studio, shared with its owner's permission. They show one person's selected design and subject areas, not a fixed template. Your site can use different languages, colors, topics and goals. Exact features and visual results depend on your assistant's capabilities.
-
-| Daily practice | Short practice games |
-| --- | --- |
-| [![Four optional daily practice tasks](docs/screenshots/daily.jpg)](docs/screenshots/daily.jpg) | [![Interactive games and practice focus](docs/screenshots/games.jpg)](docs/screenshots/games.jpg) |
-| **Illustrated personal glossary** | **Professional progress and focus areas** |
-| [![Illustrated concept cards](docs/screenshots/glossary.jpg)](docs/screenshots/glossary.jpg) | [![Evidence-based strengths and areas for improvement](docs/screenshots/progress.jpg)](docs/screenshots/progress.jpg) |
-
-Click an image to see it at full size.
-
-## What your website includes
-
-- Daily practice tasks of different lengths (5–60 minutes), adapted to what you want to learn and how much time you have. No penalties or missed-task backlog.
-- Guided AI practice: get feedback and hints without seeing the solution too early.
-- Short games, quizzes, and review exercises.
-- A personal glossary with short explanations and optional illustrations.
-- An overview of your strengths, areas to improve, and learning history.
-- Your choice of design, colors, website language, learning language, practice days, topics, and available AI model.
 
 ## Make the site your own — even after it's built
 
