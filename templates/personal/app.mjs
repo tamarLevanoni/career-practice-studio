@@ -1,6 +1,6 @@
 import { validateProfile, createLearningState, publishDailyPlan, publishDailyGames, recordFeedback, recordGameResult, getProfessionalProgress, buildPlanningContext, linkPracticeChat, startPractice, saveIllustration, updateProfile } from './core.mjs';
 
-const VERSION='0.1.0';
+const VERSION='0.2.0';
 const KEY='career-practice-studio:personal:v1:'+location.pathname.replace(/[^/]*\.html?$/i,'').replace(/\/$/,'');
 let release={version:VERSION,releaseId:'unavailable'};
 try{const r=await fetch('./release.json');if(r.ok)release=await r.json()}catch{}

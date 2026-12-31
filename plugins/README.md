@@ -1,11 +1,7 @@
-# Distribution
+# Optional integrations
 
-The same read-only public HTTPS MCP endpoint can be added to any compatible remote MCP client. See the repository README for installation. No public endpoint is included in this development version.
+GitHub is the primary distribution channel. The primary Career Practice Agent, launcher and specialist skills are portable and accessible from the GitHub repository or combined skill ZIP. Installation does not require a hosted MCP server.
 
-For ChatGPT directory submission, once the Worker has a verified stable URL, package the connector + the bootstrap onboarding skill following the **current** official format and review process:
-- https://developers.openai.com/plugins/build/plugins
-- https://developers.openai.com/plugins/deploy/submission
+The existing read-only remote MCP implementation is retained as an optional future transport for the same reviewed release material. It does not store personal data or invoke AI. See the [server development guide](../apps/mcp-server/README.md) if a maintainer explicitly chooses to deploy it.
 
-For Claude distribution, consult the current connector/plugin packaging docs. Direct custom remote MCP connection is the first supported distribution path. Don't assume one marketplace package can be installed in every client. Keep server URL stable; expose current approved release via versioned tools, not a mutable script downloaded at runtime by existing sites. Public marketplace submission and publisher verification are separate, not automatic.
-
-The repo's prompts/bootstrap.md is the portable invocation and can also be used without a directory listing. Do not commit real credentials or template user data.
+The agent uses the user's actual host tools (GitHub and file reading, private site creation, storage, model selection, scheduling, subagents, testing and validation) only when supported. Marketplace submission is optional and not claimed. Check current official packaging requirements if a native plugin is desired later.

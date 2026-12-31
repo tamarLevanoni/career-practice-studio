@@ -37,7 +37,7 @@ test('integrated approved release reconstructs every file through public MCP and
     assert.equal((await call(name,pinned)).releaseId,pinned.releaseId);
   const manifest=await call('get_template_files',pinned);
   for (const path of requiredFiles) assert(manifest.files.some(f=>f.path===path),path);
-  assert(manifest.files.every(f=>/^(packages\/core\/|adapters\/|docs\/|templates\/personal\/|prompts\/|package\.json$|README\.md$|RELEASE-NOTES\.md$)/.test(f.path)));
+  assert(manifest.files.every(f=>/^(packages\/core\/|agents\/|skills\/|adapters\/|docs\/|templates\/personal\/|prompts\/|package\.json$|README\.md$|RELEASE-NOTES\.md$)/.test(f.path)));
   for (const meta of manifest.files){
    let offset=0,value='';
    do{

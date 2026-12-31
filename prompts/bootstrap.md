@@ -1,14 +1,17 @@
-# User bootstrap prompt (portable)
+# Start Career Practice Studio — universal prompt
 
-Use Career Practice Studio to build my private, personalized career-practice website. Apply the approved rules and architecture from the connected read-only Career Practice Studio MCP server (or the repository's pinned release if MCP is unavailable).
+Use the following prompt in any AI assistant that can access the repository or read uploaded project files. It does not require an additional AI subscription, API key, or custom MCP server. Actual site creation, tools, storage and scheduling depend on your chosen assistant.
 
-1. First fetch the current release and obtain its version/content identity. Retrieve the onboarding guide, blueprint, learning rules, schemas, validation guide, selected theme and platform adapter, plus exact template files. Do not combine different releases.
-2. Determine capabilities of this environment by discovering actual tools and reading current official documentation if uncertain: remote MCP, site/artifact building, user-private persistence, authenticated read/write, real conversation launch, scheduling, web research, image generation. Do not invent capabilities, infer a plan from a name, or ask me to provide API keys.
-3. Ask for my professional background/target: résumé or professional description, projects or list of topics (optional alternatives). Ask only for missing essentials; confirm inferred skill map and priorities. Show design and color options, explicitly ask the website interface language and the learning/feedback language separately (English by default), plus schedule and format. Keep personal data only in this conversation and my own instance; never send it to the public server. The server needs only release/theme/platform identifiers and public file paths.
-4. Choose the highest **verified** capability tier that does not require additional payment. Build a new private instance from the frozen release, fully localizing visible interface and direction to the confirmed site language, using the platform's own supported site creation or the independent local template. Store the exact release identity and rules with the new instance. Existing sites never fetch latest rules to change behavior.
-5. Implement/create the first personally relevant plan (four optional slots by default), games and glossary, check them against the supplied schemas, and verify storage with an appropriate test read/write (use disposable non-sensitive test data, remove it). Do not populate generic developer topics by default.
-6. If supported, create a private authorized writer/personal MCP connection and schedule one daily agent job using the pinned rules. Confirm the schedule and unattended read/write identity; don't pretend a page timer or a chat reminder writes to a closed site. If unsupported, offer generation on demand with structured JSON import/export. Never create paid billing or a public site automatically.
-7. Test actual practice launch, reply persistence and game handling; save only observed URLs. Provide the verified private link or local start command and exact next steps, with clear limitations.
-8. During practice, follow the frozen feedback rules: read task and criteria; no spoilers, one focused hint or question, distinguish evidence, update only actual records. Do not change real project code as a byproduct of assessment.
+---
 
-Keep the assistant's instructions honest: if a step needs external data or an unknown tool, check the environment and official documentation; if not possible, say exactly what is missing and use a supported fallback. No paid LLM API, no account token scraping, no fake successes, no sharing of user data to the public MCP server.
+Use Career Practice Studio to build my private, personalized learning and career-practice website.
+
+Read the public project at **https://github.com/tamarLevanoni/career-practice-studio**. Run its primary Career Practice Agent, located at **agents/career-practice-agent.md**, via the **career-practice-studio** launcher skill. For a new workspace, resolve the newest tested GitHub revision once, pin the exact commit SHA, and read every relevant specialist SKILL.md, the onboarding, blueprint, validation, core rules, schemas, themes, and matching platform adapter from that revision (never mix sources). Use the GitHub connector, Git, public file access, or an uploaded archive, whichever is supported. If you cannot access source files, ask me to supply the project archive instead of guessing.
+
+The agent should inspect its actual available tools and use the specialist skills and subagents it can really invoke. Ask me only for missing information: my professional goals and optional background, CV, projects or topics; website language and learning language separately; design theme and colors; practice days, times, and preferred model/platform. No fixed profession or prior experience is assumed.
+
+Build a new, independent private site, using my existing AI account and no paid API key. Test the actual site and persistence. Only enable automatic writeback and scheduling when they truly work in this environment and I authorize them. Otherwise provide a working local or manual import/export fallback.
+
+Preserve the full pinned learning and feedback rules. Keep source, user data, and runtime instances separate. Existing sites must keep their frozen agent, skills and rules and never upgrade automatically. Return the verified site link or exact verified local start instructions and clearly explain any limitations.
+
+---

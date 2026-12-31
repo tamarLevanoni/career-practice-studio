@@ -41,7 +41,7 @@ try{
  await mkdir(stage,{recursive:true});
  for(const meta of manifest.files){
   const path=meta.path;
-  if(typeof path!=="string"||! /^(?:packages\/core\/|adapters\/|docs\/|templates\/personal\/|prompts\/|package\.json$|README\.md$|RELEASE-NOTES\.md$)/.test(path)||path.split("/").some(x=>!x||x==="."||x===".."||x.startsWith("."))||!/^[a-zA-Z0-9_.\/-]+$/.test(path)||paths.has(path))throw Error("Unapproved or duplicate release path");
+  if(typeof path!=="string"||! /^(?:packages\/core\/|agents\/|skills\/|adapters\/|docs\/|templates\/personal\/|prompts\/|package\.json$|README\.md$|RELEASE-NOTES\.md$)/.test(path)||path.split("/").some(x=>!x||x==="."||x===".."||x.startsWith("."))||!/^[a-zA-Z0-9_.\/-]+$/.test(path)||paths.has(path))throw Error("Unapproved or duplicate release path");
   if(!Number.isSafeInteger(meta.characters)||meta.characters<0||meta.characters>262144||!Number.isSafeInteger(meta.bytes)||meta.bytes<0||meta.bytes>262144||! /^[a-f0-9]{64}$/.test(meta.sha256))throw Error("Bad file metadata");
   paths.add(path);
   let text="",offset=0,rounds=0;

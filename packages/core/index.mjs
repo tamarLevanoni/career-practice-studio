@@ -1,5 +1,5 @@
 /** Provider-neutral, browser-compatible reducers. They are immutable and never call a model. */
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export const WEEKDAYS = ["SU","MO","TU","WE","TH","FR","SA"];
 export const SLOT_DEFINITIONS = [
   {slot:"A", minMinutes:5,maxMinutes:10,type:"understand"},

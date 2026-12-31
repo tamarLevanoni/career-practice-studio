@@ -7,4 +7,5 @@ coverage/
 *.local
 .DS_Store
 *.zip
+!downloads/career-practice-studio.zip
 apps/mcp-server/generated/

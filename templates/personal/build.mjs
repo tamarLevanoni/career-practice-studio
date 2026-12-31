@@ -12,7 +12,7 @@ const checked=await realpath(out);
 if(checked===source||checked.startsWith(source+path.sep))throw Error('Output directory resolves to source.');
 for(const file of ['index.html','app.mjs','styles.css','messages.json'])await copyFile(path.join(source,file),path.join(out,file));
 for(const [from,to] of [['index.mjs','core.mjs'],['rules.json','rules.json'],['themes.json','themes.json'],['schemas.json','schemas.json']])await copyFile(path.join(repo,'packages/core',from),path.join(out,to));
-let version='0.1.0',releaseId;
+let version='0.2.0',releaseId;
 try{
  const release=JSON.parse(await readFile(path.join(repo,'RELEASE.json'),'utf8'));
  if(typeof release.version==='string' && typeof release.releaseId==='string'){version=release.version;releaseId=release.releaseId}

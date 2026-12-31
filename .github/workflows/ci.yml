@@ -1,5 +1,10 @@
-name: Verify Career Practice
-on: [push, pull_request]
+name: Verify Career Practice Studio
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -16,3 +21,8 @@ jobs:
         with:
           name: personal-template
           path: dist/personal
+      - uses: actions/upload-artifact@v4
+        with:
+          name: career-practice-studio-skill
+          path: dist/skill/career-practice-studio.zip
+          if-no-files-found: error

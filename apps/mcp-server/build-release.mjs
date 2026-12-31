@@ -7,12 +7,14 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const root = resolve(here, '../..');
 export const requiredFiles = [
   'package.json',
+  'agents/career-practice-agent.md',
+  ...['studio','onboarding','build','planning','coach','progress','games','glossary','validation'].map(name => 'skills/career-practice-'+name+'/SKILL.md'),
   'packages/core/rules.json', 'packages/core/themes.json', 'packages/core/schemas.json', 'packages/core/index.mjs',
   'adapters/chatgpt.md', 'adapters/claude.md', 'adapters/generic.md',
   'docs/blueprint.md', 'docs/onboarding.md', 'docs/validation.md',
   'templates/personal/index.html', 'templates/personal/app.mjs', 'templates/personal/styles.css', 'templates/personal/messages.json',
 ];
-export const optionalFiles = ['README.md', 'RELEASE-NOTES.md', 'prompts/bootstrap.md', 'templates/personal/README.md', 'templates/personal/build.mjs'];
+export const optionalFiles = ['README.md', 'docs/install.md', 'RELEASE-NOTES.md', 'prompts/bootstrap.md', 'templates/personal/README.md', 'templates/personal/build.mjs'];
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const MAX_FILE_BYTES = 256 * 1024;
 
