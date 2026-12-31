@@ -1,0 +1,51 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+const dir=path.dirname(fileURLToPath(import.meta.url));
+test('personal dashboard integrates with the shared core (DOM contract smoke)',async()=>{
+ const temp=await mkdtemp(path.join(os.tmpdir(),'career-personal-'));
+ const values=new Map(), elements=new Map();
+ const element=()=>({innerHTML:'',textContent:'',style:{setProperty(){}},setAttribute(){},addEventListener(){},classList:{remove(){}},focus(){},hidden:false});
+ try{
+  execFileSync(process.execPath,[path.join(dir,'build.mjs'),temp]);
+  const storage={getItem:k=>values.get(k)||null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
+  const doc={documentElement:element(),querySelector:s=>{if(!elements.has(s))elements.set(s,element());return elements.get(s)},querySelectorAll:()=>[],addEventListener(){}};
+  Object.defineProperty(globalThis,'navigator',{value:{language:'es-ES'},configurable:true});
+  globalThis.document=doc;globalThis.location={hash:'#settings',pathname:'/my-site/index.html'};globalThis.window={addEventListener(){}};globalThis.localStorage=storage;
+  globalThis.fetch=async url=>({ok:true,json:async()=>JSON.parse(await readFile(path.join(temp,String(url).replace(/^\.\//,'')),'utf8'))});
+  const app=await import(pathToFileURL(path.join(temp,'app.mjs')).href);
+  assert.match(elements.get('#main').innerHTML,/Professional profile/);
+  assert.equal(app.getDataForTest().settings.language,'en');
+  assert.equal(doc.documentElement.lang,'en');
+  const profile={language:'en',timezone:'UTC',practiceWeekdays:['SU','MO','TU','WE','TH','FR','SA'],domains:[{id:'testing',name:'Testing',weight:100}],skills:[{id:'assertions',name:'Assertions',reported:true}],goals:['Get skilled'],projects:[]};
+  app.importData({type:'profile',profile});
+  const messageKeys=JSON.parse(await readFile(path.join(temp,'messages.json'),'utf8'));
+  const translations=Object.fromEntries(messageKeys.map(key=>[key,'Translated: '+key]));
+  assert.throws(()=>app.importData({type:'locale',locale:'ar',label:'Test language',direction:'rtl',messages:{}}),/translate every English message/);
+  app.importData({type:'locale',locale:'ar',label:'Test language',direction:'rtl',messages:translations});
+  app.render();assert.equal(doc.documentElement.lang,'ar');assert.equal(doc.documentElement.dir,'rtl');
+  assert.equal(app.getDataForTest().settings.language,'en');
+  assert.match(elements.get('#main').innerHTML,/Translated: Site language/);
+
+  const day=new Date().toISOString().slice(0,10);
+  const tasks=['A','B','C','D'].map(slot=>({id:day+'-'+slot,slot,title:'Task '+slot,domain:'testing',prompt:'Prompt '+slot,criteria:['Criterion '+slot],concepts:[{term:'Concept '+slot+' 1',explanation:'Meaning one'},{term:'Concept '+slot+' 2',explanation:'Meaning two'}],skillIds:['assertions']}));
+  const kinds=['quiz','bug','fill','truefalse','order','match','flash','scenario','quiz','quiz'];
+  const questions=kinds.map((kind,i)=>({id:'game-'+i,kind,category:i<4?'reinforce':i<7?'practice':'new',prompt:'Game prompt '+i,explanation:'Reason '+i,domain:'testing',skillId:'assertions',...(kind==='order'?{steps:['one','two','three']}:kind==='match'?{pairs:[{term:'one',definition:'first'},{term:'two',definition:'second'}]}:kind==='flash'?{}:{options:['yes','no'],answer:'yes'})}));
+  app.importData({type:'daily',plan:{day,tasks},games:{day,questions}});
+  app.renderToday();assert.equal((elements.get('#main').innerHTML.match(/class="card task-card"/g)||[]).length,4);
+  assert.match(app.practicePrompt(tasks[0]),/one focused hint/);
+  assert.doesNotMatch(app.practicePrompt(tasks[0]),/Reason 0/);
+  const entry={entryId:'test-feedback',taskId:day+'-A',kind:'attempt',answer:'my answer',feedback:'great answer',status:'completed',independence:'independent',strengths:[{skillId:'assertions',text:'Uses assertion correctly'}],gaps:[],completionBasis:'criteria_met',criteriaMet:['Criterion A']};
+  app.importData({type:'feedback',entries:[entry]});app.importData({type:'feedback',entries:[entry]});
+  assert.equal(app.getDataForTest().learning.plans[day].tasks[0].status,'completed');
+  assert.equal(Object.keys(app.getDataForTest().learning.feedback).length,1);
+  const g=questions[0],draft=app.gameDraft(g);draft.choice=String(draft.options.indexOf('yes'));app.submitGame(g,draft);assert.equal(Object.values(app.getDataForTest().learning.gameAttempts)[0].correct,true);
+  const saved=app.getDataForTest();app.importData(saved,true);assert.equal(Object.keys(app.getDataForTest().learning.feedback).length,1);
+  assert.equal(Object.keys(app.getDataForTest().learning.glossary).length,8);
+  assert.throws(()=>app.importData({type:'daily',plan:{day,tasks:tasks.map(x=>({...x,prompt:x.prompt+' changed'}))}}),/already exists/);
+ }finally{await rm(temp,{recursive:true,force:true})}
+});

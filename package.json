@@ -1,0 +1,14 @@
+{
+  "name": "career-practice-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Provider-neutral, subscription-native personal career practice site builder",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check-project.mjs",
+    "preview": "node scripts/preview.mjs",
+    "build:template": "node templates/personal/build.mjs dist/personal"
+  }
+}

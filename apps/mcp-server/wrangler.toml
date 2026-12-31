@@ -1,0 +1,10 @@
+name = "career-practice-studio-mcp"
+main = "worker.mjs"
+compatibility_date = "2025-03-01"
+workers_dev = true
+
+[build]
+command = "node build-release.mjs"
+
+[observability]
+enabled = false

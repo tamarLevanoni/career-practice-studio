@@ -1,0 +1,12 @@
+# Personal onboarding (ask only missing information)
+
+Ask in the user's language; allow a single response, multiple files or later refinement. Never require confidential data or actual résumé.
+1. Goal: target role, career direction, interview or general skill improvement, context (e.g. existing job, career change).
+2. Background: résumé OR project links OR brief self-description OR subjects list; any subset is enough. Read only user-authorized materials. Ask about uncertainty rather than assuming.
+3. Create a skill taxonomy from evidence and role goals. Stable slug per skill/domain; classify self-reported experience separately from demonstrated practice. Propose priorities and approximate distribution; ask the user to confirm/adjust. No fixed Full Stack taxonomy unless relevant. Current market research may inform focus if available and requested; cite dates and sources.
+4. Offer an optional 5–10 short-question diagnostic suited to phone use. Ask one question at a time. No overall numeric grade.
+5. Choose design: display the six themes in the actual available interface (or explain palette options), custom primary/secondary, light/dark, name, illustration preference. Ask explicitly for **website interface language** (any language; English default) and separately the **learning/feedback language** (default to the chosen site language unless the learner prefers otherwise). Confirm text direction (LTR/RTL). Do not infer either solely from location, résumé or browser locale.
+6. Choose cadence: timezone, active days (suggest Sun–Thu in Israel; respect local preferences), desired time, notification preference, slots/durations (default A 5–10, B 10–15, C 20–25, D 45–60). All optional; no missed-day debt.
+7. AI: ask platform/client if unknown; user chooses an available model in that platform. Prefer official account-based usage; no paid LLM API. Ask model preference only if client permits selection; never trick or scrape a session.
+8. Present concise confirmation: goal, skill domains/weights, theme, schedule, interface language and learning language, capability tier and any trade-off. Build only after user has enough context to choose. Avoid repeatedly asking questions already answered.
+9. Persist **only** in the new private instance: profile, confirmed map, settings, frozen release ID, native implementation details and generation instructions. Do not include résumé or personal data in public repo, MCP calls, logs or templates.

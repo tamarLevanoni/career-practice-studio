@@ -1,0 +1,12 @@
+# Generic MCP client — Codex, Claude Code, Gemini CLI, Cursor, Copilot, others
+
+Inspect what the *actual client* and account support. Read official installation and hosting docs if uncertain; arbitrary MCP support doesn't imply website hosting, durable storage or scheduler. Users choose a supported model via their client. Use official subscription/login, no paid LLM API or extracted session tokens.
+
+## Local-first fallback
+1. Obtain pinned public files listed by get_template_files. Copy exact template files into a fresh directory; copy core index.mjs to core.mjs and accompanying core JSON/assets/modules under needed names (or run the bundled template build command in a local repo). Use local file tools, never send user's data to public MCP. Ask for interface and learning languages separately. If the interface is not English, generate a complete locale pack from messages.json with the correct text direction and import it into the private workspace.
+2. Serve using a local static HTTP server (e.g. supplied preview script, or `python3 -m http.server 8080 --directory <built-template-dir>`). Never ask nontechnical user to troubleshoot unexplained commands; if assistant can run it, verify the URL. The local site works without paid infrastructure.
+3. Data resides in the user's browser/origin. Export a backup and import structured plans/feedback; do not claim cross-device sync. Import merge should prevent duplicate data. The assistant runs in its own chat/CLI with existing subscribed model; generation via on-demand prompt, subsequent output can be pasted/imported. Native file access automation only if supported and authorized.
+4. A real user-owned private hosting/storage option may be used only when available and explicitly chosen. Verify authentication, readback, quotas and cost; avoid public deployment of personal résumé, profile or keys. Keep the central repo immutable; no user data in branches.
+5. No automated cloud scheduling by default. If actual host includes authorized scheduled AI and private writer, validate independently before offering. Do not use cron calling a paid API, use browser auth cookies, or assume headless CLI is subscription-backed. Manual generation is always acceptable.
+6. Use real chat URL where user provides it and only HTTPS links; fallback copy/paste prompt and open selected provider.
+7. Test, state feature limits, and return exact start steps for that environment.

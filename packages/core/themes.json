@@ -1,0 +1,8 @@
+[
+  {"id":"pastel","name":"Soft pastel","illustrationStyle":"warm ivory background, cute hand-drawn gouache sticker, thin plum outlines, dusty rose, sage, ochre and lilac, no text or logos","colors":{"background":"#FFF5FA","surface":"#FFFFFF","primary":"#765391","secondary":"#E5D4EF","text":"#392A40"}},
+  {"id":"minimal","name":"Minimal","illustrationStyle":"clean minimalist geometric forms, restrained palette and generous whitespace","colors":{"background":"#F7F8FA","surface":"#FFFFFF","primary":"#45566D","secondary":"#EDF0F4","text":"#233043"}},
+  {"id":"dark-tech","name":"Dark tech","illustrationStyle":"precise luminous technical metaphors, no decorative noise","colors":{"background":"#101827","surface":"#293952","primary":"#4ABDE9","secondary":"#9FA9FA","text":"#EFF4FF"}},
+  {"id":"playful","name":"Playful","illustrationStyle":"playful rounded colorful shapes and small original mascot-like objects","colors":{"background":"#FFF8EB","surface":"#FFFFFF","primary":"#7654AB","secondary":"#FFD7A7","text":"#392E47"}},
+  {"id":"elegant","name":"Elegant","illustrationStyle":"delicate fine-lined editorial illustration with muted gold and teal","colors":{"background":"#FAF8F2","surface":"#FFFFFF","primary":"#3D786E","secondary":"#DED0AD","text":"#273C3B"}},
+  {"id":"calm","name":"Calm nature","illustrationStyle":"soft organic watercolor shapes, muted woodland greens","colors":{"background":"#F5F7EF","surface":"#FFFFFF","primary":"#435E47","secondary":"#DDE8D5","text":"#293A2B"}}
+]

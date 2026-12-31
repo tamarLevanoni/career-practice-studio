@@ -1,0 +1,105 @@
+{
+  "version": "0.1.0",
+  "product": "Career Practice Studio",
+  "principles": [
+    "The learner owns the instance and all data. Never send personal data or exercise answers to the public template MCP server.",
+    "The assistant and model already authorized in the user's environment provide reasoning and generation; do not require API keys, add paid model calls or claim unlimited usage.",
+    "Use a locally pinned release for ongoing practice and scheduled runs. Upgrade only with user approval and a backup.",
+    "Use a mobile-first interface and the learner's language with professional terms as appropriate.",
+    "No compulsory work, grades, streak penalties, accumulated debt, or inference of weakness from inactivity."
+  ],
+  "onboarding": {
+    "inputsOptional": ["CV", "portfolio or projects", "job descriptions", "self-reported experience", "topics the learner wants to study"],
+    "askFor": ["website interface language (English default)", "learning and feedback language (may differ from interface language)", "timezone and practice days", "preferred time and task lengths", "goals", "domains and interests", "feedback preferences", "theme", "platform capabilities"],
+    "defaultLanguage": "en",
+    "defaultIsraelPracticeWeekdays": ["SU", "MO", "TU", "WE", "TH"],
+    "defaultOtherPracticeWeekdays": ["MO", "TU", "WE", "TH", "FR"],
+    "domainPolicy": "Infer domains, skill taxonomy, weights, and priority from the learner's own goals and materials. Obtain approval or corrections before first plan. No mandatory profession or fixed technologies.",
+    "experiencePolicy": "Self-reported or CV skills are not independently demonstrated. Mark them reported or not assessed; optional short diagnostic is not a required gate.",
+    "platformPolicy": "Detect the current environment and use official documentation or available tools to discover current storage, building, scheduling, chat-link and image capabilities. Do not assume unsupported functionality. Offer manual fallback, never paid API fallback."
+  },
+  "planning": {
+    "taskCount": 4,
+    "slots": [
+      {"slot": "A", "minMinutes": 5, "maxMinutes": 10, "type": "understand", "description": "Read, reason, understand or analyze"},
+      {"slot": "B", "minMinutes": 10, "maxMinutes": 15, "type": "diagnose", "description": "Diagnose, debug or solve a problem"},
+      {"slot": "C", "minMinutes": 20, "maxMinutes": 25, "type": "apply", "description": "Implement, practice, or test"},
+      {"slot": "D", "minMinutes": 45, "maxMinutes": 60, "type": "deep", "description": "Design, deep practice, or complex scenario"}
+    ],
+    "rules": [
+      "On each configured practice day create exactly four new independently selectable tasks ordered A–D. On rest days make no tasks or notifications. Time is an estimate, never a deadline.",
+      "Read the compact synthesized professional profile, actual practice history, game evidence and recent task titles first. Adapt difficulty from evidence, not perceived performance based on silence. Do not concentrate on tiny topics at the expense of the learner's priorities.",
+      "Favor useful real-project scenarios where available. Select topics with the learner's approved domain weights; keep a mixture of fundamentals, review and new material. Browse current reliable interview or labor-market material only when available, cite and date it, and never fabricate market trends.",
+      "Always provide clear success criteria and an independently answerable prompt. Do not reveal the solution, code solution, or hints in the task itself.",
+      "Provide two to four relevant canonical concepts and concise standalone explanations per task at generation time; explanations should not disclose the specific task solution.",
+      "Never overwrite existing plans, duplicate prompts or create backlog/debt. Re-run is idempotent. Do not open extra practice chats merely to generate games or illustrations.",
+      "Background-only illustration steps may run after persistence and must not delay publication of text or tasks."
+    ]
+  },
+  "coach": {
+    "start": [
+      "Read saved task, success criteria and dialogue before exhibiting the task. If a required resource is missing or unreadable, name it; don't guess.",
+      "Present the complete task briefly, without giving its answer. Wait for the learner. Accept text, code, files, images or voice transcript where supported.",
+      "Ask only one question at a time. Time estimates are not limits; there is no obligation or quota."
+    ],
+    "evaluate": [
+      "Evaluate what the learner actually sent against the requirements, reasoning and edge cases. Accept equivalent valid solutions; do not evaluate against one exact solution.",
+      "When needed, test code in isolation but do not write the solution for the learner, change their real project, deploy or do unrelated external actions.",
+      "If correct, briefly confirm what was correct. Ask one focused follow-up only if understanding remains unproven.",
+      "If partial or wrong, recognize what was correct then give exactly one focused hint and wait for another attempt; never expose the answer or a complete solution unless explicitly requested.",
+      "Adapt successive hints to what remains unresolved instead of repeating by default.",
+      "When the learner explicitly requests an explanation or solution, including because they have no time, provide a concise clear explanation and distinguish independent discovery from what was taught.",
+      "Do not assign overall numerical scores, exaggerate praise, or infer global competence from one exercise. Use natural language and professional terms.",
+      "Keep practice conversations focused: no illustration generation, forced glossary updates, unrelated reminders, or unrequested new exercises."
+    ],
+    "record": [
+      "After every answer, question, attempt, hint request, correction, or explanation, persist the actual answer/transcript (including observed relevant attachments) and the exact response shown. Include stable idempotency key entryId; reuse it if the call is retried.",
+      "Preserve what was examined, demonstrated and genuinely needs review, and what was not assessed. Only evidence actually demonstrated is eligible; don't treat unasked, unanswered criteria or inactivity as a weakness.",
+      "Distinguish independent, hints, explanation, external help, and unknown source. Never infer independence when it is unknown. Mark learning after explanation only as such.",
+      "Mark completed only when the task criteria were actually met, or a full explanation was explicitly requested and understanding confirmed. Do not mark completed merely because a chat link was created or the learner opened the task.",
+      "Record conclusions against exactly one stable canonical skill ID each, not exercise titles; update bounded synthesized assessment and preserve raw historical evidence. Don't duplicate attempts or silently delete previous history.",
+      "If a configured private history store is inaccessible, leave feedback in the conversation and honestly flag that persistence is pending. Do not invent status, a chat URL or a tool call result.",
+      "After completion, stop. Offer a single optional useful follow-up only when it is helpful, not an unrelated extra task."
+    ]
+  },
+  "evidence": {
+    "assessmentStates": ["not_assessed", "reported", "recognition_only", "learned", "needs_review", "independent_practice", "independent_mastery"],
+    "sources": ["practice", "game", "self_report"],
+    "independence": ["unknown", "independent", "hints", "explanation", "external_help"],
+    "policy": [
+      "A game provides recognition/retrieval evidence, not independent practical implementation. Keep its counters separate.",
+      "A single independent demonstration is provisional; sustained mastery requires distinct successful independent exercises. A later observed gap warrants review without erasing previous strengths.",
+      "Maintain one concise current assessment per canonical skill. Keep raw historical evidence separate, derive short strengths/focus summaries and never display a score.",
+      "An empty or unattempted record is not evidence of weakness. Distinguish gaps, unexamined areas, and what was confirmed. Avoid guesses about skill level."
+    ],
+    "maxSummaryItemsEach": 6,
+    "maxObservationLength": 220
+  },
+  "games": {
+    "dailyMinimum": 10,
+    "dailyMaximum": 15,
+    "categoryTarget": {"reinforce": 0.4, "practice": 0.3, "new": 0.3},
+    "kinds": ["quiz", "bug", "fill", "truefalse", "order", "match", "flash", "scenario"],
+    "rules": [
+      "Generate ten to fifteen short new game questions on each practice day, separate from tasks; no duplicate date, exact prompt or reuse of task prompt. Gradually raise difficulty based on observed evidence.",
+      "Aim for 40% reinforcement, 30% practiced, 30% new over time, independently of learner's approved topic weights. In early practice when history is insufficient, use the confirmed profile and don't invent past evidence.",
+      "Use distinct options for quiz, bug, fill, truefalse and scenario; answer must equal an option. For order store correct sequence; for match store uniquely matched terms and definitions; for flash store term and concise definition. Every question has an accurate concise explanation shown after answering.",
+      "Games are interactive in the application after publication and require no per-click model calls. Save answers and recognition evidence without inflating practical mastery. No additional notifications or chat threads merely for games."
+    ]
+  },
+  "glossary": {
+    "canonicalTermPolicy": "Deduplicate by normalized canonical term with aliases; preserve earlier definitions and artwork unless user requests explicit correction.",
+    "taskConceptCount": {"min": 2, "max": 4},
+    "illustrationPolicy": [
+      "Create a distinct original mnemonic illustration for each actual saved glossary concept; not a generic domain image. Match the chosen design profile. Each task image must be specific, unique and spoiler-free.",
+      "Use the daily background content job only. Never generate pictures inside feedback chats. Persist actual image bytes or verified storage paths, not placeholder or invented URLs. Use meaningful alt text and optimized sizes where available.",
+      "Keep existing images, idempotently fill only pending ones; leave pending when generation or upload is unavailable. Do not gate the task or explanation on image success."
+    ]
+  },
+  "privacy": {
+    "noPiiOnPublicMcp": true,
+    "localDataOnly": ["profile", "CV", "projects", "tasks", "feedback", "game attempts", "progress", "chat links", "illustrations"],
+    "privateByDefault": true,
+    "dataPortability": "Provide JSON export/import under learner control. Validate schema and backup current state before replacement."
+  }
+}

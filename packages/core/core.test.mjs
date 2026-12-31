@@ -1,0 +1,91 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import { VERSION, defaultProfile, createLearningState, validateProfile, updateProfile, localDay, isPracticeDay, publishDailyPlan, publishDailyGames, getTask, startPractice, linkPracticeChat, recordFeedback, getProfessionalProgress, recordGameResult, getPendingIllustrations, saveIllustration, buildPlanningContext, evaluateGame, targetCategoryCounts } from "./index.mjs";
+const profile=defaultProfile({domains:[{id:"product",name:"Product design",weight:100}],skills:[{id:"interview",name:"Customer interviews",reported:true},{id:"hypothesis",name:"Hypothesis testing"}]});
+const fixturePlan=(day="2026-12-28")=>({day,tasks:["A","B","C","D"].map(slot=>({id:day+"-"+slot,slot,domain:"product",title:"Task "+slot,prompt:"Different prompt "+day+" "+slot,criteria:["Identify assumptions"],concepts:[{term:"Customer interview",explanation:"A research method"},{term:"Evidence "+slot,explanation:"Observed reasoning"}],skillIds:["interview"]}))});
+const fixtureGames=(day="2026-12-28")=>({day,questions:Array.from({length:10},(_,i)=>({id:day+"-g"+i,kind:"quiz",category:i<4?"reinforce":i<7?"practice":"new",prompt:"Different game "+day+" "+i,explanation:"The reason",domain:"product",skillId:"hypothesis",options:["A","B"],answer:"A"}))});
+const feedback=(entryId, taskId,overrides={})=>({entryId,taskId,kind:"attempt",answer:"What I think",feedback:"A helpful response",independence:"independent",status:"completed",strengths:[{skillId:"interview",text:"Identified assumptions independently"}],gaps:[],completionBasis:"criteria_met",criteriaMet:["Identify assumptions"],...overrides});
+test("versioned artifact JSON and stable themes",()=>{
+ for(const f of ["rules.json","schemas.json","themes.json"]){assert.doesNotThrow(()=>JSON.parse(readFileSync(new URL(f,import.meta.url),"utf8")));}
+ const rules=JSON.parse(readFileSync(new URL("rules.json",import.meta.url),"utf8"));
+ assert.equal(rules.version,VERSION); assert.equal(rules.planning.taskCount,4); assert.deepEqual(rules.games.categoryTarget,{reinforce:.4,practice:.3,new:.3});
+});
+test("profile weights, skills, local calendar and reported state",()=>{
+ assert.equal(validateProfile(profile),true);
+ assert.throws(()=>validateProfile({...profile,domains:[{id:"x",name:"X",weight:40}]}),/sum/);
+ assert.throws(()=>validateProfile({...profile,timezone:"Moon/Nowhere"}),/IANA/);
+ assert.equal(isPracticeDay(profile,"2026-12-26"),false);
+ assert.equal(localDay("Asia/Jerusalem",new Date("2026-12-27T23:00:00Z")),"2026-12-28");
+ assert.equal(getProfessionalProgress(createLearningState(profile)).skills[0].state,"reported");
+ assert.throws(()=>updateProfile(createLearningState(profile),{...profile,skills:[]}),/preserve/);
+});
+test("publish immutable ordered plans, no duplicates or rest-day generation",()=>{
+ const empty=createLearningState(profile),plan=fixturePlan(),state=publishDailyPlan(empty,plan);
+ assert.equal(Object.keys(empty.plans).length,0);
+ assert.equal(state.plans[plan.day].tasks.length,4);
+ assert.equal(state.plans[plan.day].tasks[0].status,"not_started");
+ assert.equal(state.glossary["customer interview"].explanation,"A research method");
+ assert.equal(Object.keys(state.glossary).length,5);
+ assert.strictEqual(publishDailyPlan(state,plan),state);
+ assert.throws(()=>publishDailyPlan(state,{...plan,tasks:plan.tasks.map(t=>({...t,title:t.title+" changed"}))}),/no overwrite/);
+ assert.throws(()=>publishDailyPlan(empty,fixturePlan("2026-12-26")),/rest day/);
+ assert.throws(()=>publishDailyPlan(empty,fixturePlan("2026-02-30")),/calendar/);
+ assert.throws(()=>publishDailyPlan(empty,{...plan,tasks:plan.tasks.slice(1)}),/array/);
+ assert.throws(()=>publishDailyPlan(empty,{...plan,tasks:plan.tasks.map(t=>({...t,solution:"spoiler"}))}),/solution/);
+ const copyNext=fixturePlan("2026-12-29");copyNext.tasks[0].prompt=plan.tasks[0].prompt;
+ assert.throws(()=>publishDailyPlan(state,copyNext),/duplicate prompt/);
+});
+test("links never start tasks; explicit practice status; no guessed link replacement",()=>{
+ const plan=fixturePlan(),taskId=plan.tasks[0].id;let state=publishDailyPlan(createLearningState(profile),plan);
+ state=linkPracticeChat(state,taskId,"https://chatgpt.com/c/verified-by-caller");
+ assert.equal(getTask(state,taskId).status,"not_started");
+ assert.throws(()=>linkPracticeChat(state,taskId,"https://chatgpt.com/c/different"),/preserve/);
+ state=startPractice(state,taskId);assert.equal(getTask(state,taskId).status,"in_progress");assert.strictEqual(startPractice(state,taskId),state);
+});
+test("idempotent feedback, completion gates, no missed-task gap and concise evidence",()=>{
+ const plan=fixturePlan();let state=publishDailyPlan(createLearningState(profile),plan);
+ const a=plan.tasks[0].id,b=plan.tasks[1].id;
+ assert.deepEqual(getProfessionalProgress(state).focus,[]);
+ assert.throws(()=>recordFeedback(state,feedback("x",a,{criteriaMet:["Other"]})),/all success criteria/);
+ assert.throws(()=>recordFeedback(state,feedback("x",a,{completionBasis:"explanation_requested_understood",independence:"explanation",explanationRequested:true,understandingConfirmed:false})),/confirmed understanding/);
+ assert.throws(()=>recordFeedback(state,feedback("x",a,{hintCount:2})),/one hint/);
+ const first=feedback("f1",a);state=recordFeedback(state,first);
+ assert.equal(getProfessionalProgress(state).skills[0].state,"independent_practice");
+ assert.strictEqual(recordFeedback(state,first),state);
+ assert.throws(()=>recordFeedback(state,{...first,answer:"different"}),/idempotency conflict/);
+ state=recordFeedback(state,feedback("f2",a));assert.equal(getProfessionalProgress(state).skills[0].state,"independent_practice");
+ state=recordFeedback(state,feedback("f3",b));assert.equal(getProfessionalProgress(state).skills[0].state,"independent_mastery");
+ assert.equal(getProfessionalProgress(state).strengths.length,1);
+ state=recordFeedback(state,feedback("f4",a,{status:"needs_retry",independence:"hints",strengths:[],gaps:["[interview] Did not distinguish the stated assumptions"]}));
+ assert.equal(getTask(state,a).status,"completed");assert.equal(getProfessionalProgress(state).focus.length,1);
+ assert.equal(getProfessionalProgress(state).focus[0].skillId,"interview");
+ assert.equal(getProfessionalProgress(state).skills[1].state,"not_assessed");
+ assert.throws(()=>recordFeedback(state,feedback("f5",b,{strengths:[{skillId:"not-registered",text:"Some guess"}]})),/unknown skill ID/);
+});
+test("games, non-duplicating recognition evidence, category target and plan context",()=>{
+ const plan=fixturePlan(),batch=fixtureGames();let state=publishDailyPlan(createLearningState(profile),plan);
+ assert.throws(()=>publishDailyGames(state,{...batch,questions:batch.questions.slice(1)}),/array/);
+ const wrong=structuredClone(batch);wrong.questions[0].answer="different";assert.throws(()=>publishDailyGames(state,wrong),/exactly match/);
+ const duplicate=structuredClone(batch);duplicate.questions[0].prompt=plan.tasks[0].prompt;assert.throws(()=>publishDailyGames(state,duplicate),/duplicate prompt/);
+ state=publishDailyGames(state,batch);assert.strictEqual(publishDailyGames(state,batch),state);
+ const attempt={entryId:"g1",gameId:batch.questions[0].id,correct:true,answer:"A"};state=recordGameResult(state,attempt);
+ assert.strictEqual(recordGameResult(state,attempt),state);
+ assert.throws(()=>recordGameResult(state,{...attempt,entryId:"g2",correct:false}),/contradicts/);
+ const assessed=getProfessionalProgress(state).skills.find(s=>s.id==="hypothesis");
+ assert.equal(assessed.state,"recognition_only");assert.equal(assessed.independentDemonstrations,0);assert.equal(assessed.recognized,1);
+ assert.deepEqual(targetCategoryCounts(10),{reinforce:4,practice:3,new:3});
+ for(let i=10;i<=15;i++)assert.equal(Object.values(targetCategoryCounts(i)).reduce((a,b)=>a+b,0),i);
+ assert.equal(evaluateGame({kind:"order",steps:["x","y"]},["x","y"]),true);
+ assert.equal(evaluateGame({kind:"match",pairs:[{term:"x",definition:"a"},{term:"y",definition:"b"}]},{x:"a",y:"b"}),true);
+ assert.equal(buildPlanningContext(state,plan.day).alreadyPublished,true);
+});
+test("illustration generation uses actual saved target and preserves existing art",()=>{
+ const plan=fixturePlan(),taskId=plan.tasks[0].id;let state=publishDailyPlan(createLearningState(profile),plan);
+ assert.equal(getPendingIllustrations(state,plan.day).length,9);
+ const art={kind:"task",id:taskId,src:"https://trusted.example/path.png",verified:true,alt:"Meaningful illustration"};
+ assert.throws(()=>saveIllustration(state,{...art,verified:false}),/verified/);
+ state=saveIllustration(state,art);assert.strictEqual(saveIllustration(state,art),state);
+ assert.equal(getPendingIllustrations(state,plan.day).length,8);assert.strictEqual(publishDailyPlan(state,plan),state);
+ assert.throws(()=>saveIllustration(state,{...art,id:plan.tasks[1].id}),/duplicate/);
+});

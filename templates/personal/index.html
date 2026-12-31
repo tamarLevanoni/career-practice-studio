@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Career Practice Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navigation">
+      <a class="brand" href="#today" aria-label="Career Practice Studio">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span><strong id="brand-name">Career Practice</strong><small id="brand-subtitle">Your own pace.</small></span>
+      </a>
+      <nav id="nav"></nav>
+      <div class="side-bottom">
+        <span class="status-dot"></span><span id="storage-status">Stored on this device</span>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button id="nav-toggle" class="mobile-toggle icon-button" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div><span class="eyebrow" id="date-label"></span><div id="page-heading" class="page-heading"></div></div>
+        <button class="secondary compact" id="header-import">Import</button>
+      </header>
+      <main id="main" tabindex="-1"><p>Loading your personal workspace…</p></main>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><h2 id="dialog-title"></h2><button class="icon-button" id="dialog-close" aria-label="Close dialog">×</button></div>
+    <div id="dialog-content"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>This local dashboard needs JavaScript. No API key is needed.</noscript>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

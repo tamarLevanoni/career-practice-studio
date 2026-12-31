@@ -12,7 +12,7 @@ Create a **private, independent career-practice site** from your résumé, proje
    > Use Career Practice Studio. Build my private, personalized career-practice website. Start by loading the latest release and asking about my background, goals and design preferences. Inspect this environment's available tools and documentation, choose the best no-paid-API implementation, and build and verify it.
 
 
-3. Share a résumé, project links, job description, or a list of skills **inside your AI chat only**; any combination is fine. Review the proposed skill map and choose a theme, schedule and language.
+3. Share a résumé, project links, job description, or a list of skills **inside your AI chat only**; any combination is fine. Review the proposed skill map and choose a theme, schedule, website language and learning language separately.
 4. The AI fetches the pinned release, builds an independent instance, creates the first plan, verifies persistence and offers automation **only if supported**. If a required capability is missing, use the manual import/export workflow.
 5. Open the actual private site or local preview link the AI verifies. Keep the setup chat for maintenance. No fabricated URLs.
 
@@ -55,7 +55,7 @@ For a maintainer or developer with local file tools, the optional `node scripts/
 - Short games, glossary, optional unique mnemonic illustrations prepared outside practice chats; plans shaped by the user's background, market interests and demonstrated evidence.
 - Incremental guided feedback: one question or hint at a time, no answer before attempt unless requested, no numeric overall score.
 - Compact skill assessment anchored to actual evidence, separating independent work, hints, explanations and game recognition.
-- Six themes, English-first mobile-friendly UI, independent private data, import/export; the building assistant can localize a new site on request.
+- Six themes, English-first mobile-friendly UI, independent private data, import/export. Explicit choice of website interface language and learning/feedback language; any additional interface language can be installed via a validated AI-generated locale pack.
 - Frozen release: existing sites never fetch changing public learning rules at runtime.
 
 ## No paid LLM API: what that means
