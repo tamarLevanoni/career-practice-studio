@@ -1,10 +1,23 @@
 # Career Practice Studio
 
+[English](README.md) · [עברית — מדריך התקנה ושימוש](README.he.md)
+
 Build your own private, personalized career-practice and interview-preparation website from your professional background, projects, career goals, or simply a list of topics.
 
 **One agent, eight specialist skills, your existing AI account.** No separate LLM API key or central server required.
 
 > Development preview. The source, skill package, local starter and automated tests are available. Native site creation, persistent writeback, conversation launching and scheduling depend on your assistant's actual capabilities and must be verified in your environment.
+
+## התחלה מהירה בעברית
+
+1. פתחו שיחה חדשה ב־ChatGPT, Claude, Gemini או בסוכן הקוד שלכם.
+2. הדביקו את ההודעה הבאה:
+
+> השתמש ב־Career Practice Studio מהמאגר https://github.com/tamarLevanoni/career-practice-studio ובנה לי אתר תרגול אישי ופרטי. קרא את הגרסה העדכנית שעברה בדיקות, שאל אותי על הרקע והיעדים שלי, ואפשר לי לבחור נושאים, עיצוב, צבעים, שפת האתר, שפת הלמידה, זמני התרגול והמודל הזמין בחשבון שלי. השתמש בכלים ובתתי־הסוכנים שבאמת זמינים לך, בלי לדרוש מפתח API בתשלום.
+
+3. אם העוזר לא יכול לקרוא את GitHub, הורידו את [קובץ הסקיל](https://github.com/tamarLevanoni/career-practice-studio/raw/main/downloads/career-practice-studio.zip) וצרפו או התקינו אותו בהתאם לפלטפורמה.
+
+**[להוראות מלאות בעברית לכל הפלטפורמות](README.he.md)**
 
 ## Get started
 
@@ -32,6 +45,18 @@ gh skill install tamarLevanoni/career-practice-studio --all --agent codex --scop
 ```
 
 Replace `codex` with `claude-code`, `gemini-cli`, `cursor`, `github-copilot` or another supported identifier. Start a new agent session and give it the prompt above. Installing a skill is not the same as creating a site.
+
+## Example: a real personal practice website
+
+These are screenshots of the original Hebrew Full Stack practice site that inspired Career Practice Studio, shared with its owner's permission. They show one person's selected design and subject areas, not a fixed template. Your site can use different languages, colors, topics and goals. Exact features and visual results depend on your assistant's capabilities.
+
+| Daily practice | Short practice games |
+| --- | --- |
+| [![Four optional daily practice tasks](docs/screenshots/daily.jpg)](docs/screenshots/daily.jpg) | [![Interactive games and practice focus](docs/screenshots/games.jpg)](docs/screenshots/games.jpg) |
+| **Illustrated personal glossary** | **Professional progress and focus areas** |
+| [![Illustrated concept cards](docs/screenshots/glossary.jpg)](docs/screenshots/glossary.jpg) | [![Evidence-based strengths and areas for improvement](docs/screenshots/progress.jpg)](docs/screenshots/progress.jpg) |
+
+Click an image to see it at full size.
 
 ## How the agent works
 
